@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BezRent | Smart Rentals for Everyone</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f6f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ff6b00;
+    }
+
+    .btn {
+      background: #ff6b00;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #e95c00;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 90vh;
+      background: linear-gradient(135deg, #ff6b00, #111);
+      color: white;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    /* FEATURES */
+    .features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .feature-box {
+      background: white;
+      color: #111;
+      padding: 20px;
+      border-radius: 10px;
+      width: 220px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .feature-box h3 {
+      margin-bottom: 10px;
+      color: #ff6b00;
+    }
+
+    /* AUTH PAGE WITH LOGO BACKGROUND */
+    .auth-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      background: url('logo-bg.png') no-repeat center center;
+      background-size: 1500px 1000px;
+      position: relative;
+    }
+
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+
+    .auth-box {
+      background: rgba(255,255,255,0.95);
+      color: #111;
+      padding: 40px;
+      border-radius: 10px;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-box img {
+      width: 120px;
+      display: block;
+      margin: 0 auto 15px auto;
+    }
+
+    .auth-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .auth-box input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    #main-interface {
+      display: none;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .product {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .social-icons a {
+      color: white;
+      margin: 0 10px;
+      font-size: 20px;
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      color: #ff6b00;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="auth-page" class="auth-page">
+    <div class="auth-box">
+      <img src="logo.png" alt="BezRent Logo">
+      <h2>Welcome to <span style="color:#ff6b00;">BezRent</span></h2>
+      <input type="text" id="username" placeholder="Enter your name" required>
+      <input type="password" id="password" placeholder="Enter password" required>
+      <button class="btn" onclick="login()">Login</button>
+      <p>New here? <a href="#" onclick="toggleRegister()">Register</a></p>
+      <div id="register-box" style="display:none;">
+        <input type="email" id="email" placeholder="Email" required>
+        <button class="btn" onclick="register()">Register</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INTERFACE -->
+  <div id="main-interface">
+
+    <!-- HEADER -->
+    <header>
+      <h1>BezRent</h1>
+      <nav>
+        <a href="#hero">Home</a>
+        <a href="#tech">Technical</a>
+        <a href="#nontech">Non-Technical</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="hero" 
+  style="
+    position:relative; 
+    height:90vh; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    text-align:center; 
+    background: url('team-working.png') no-repeat center center; 
+    background-size: cover; 
+    color:white;
+  ">
+  
+  <div style="
+    position:absolute; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    height:100%; 
+    background: rgba(0,0,0,0.5);
+  "></div>
+  
+  <div style="
+    position:relative; 
+    z-index:2; 
+    max-width:700px; 
+    padding:20px;
+  ">
+    <h2 style="font-size:36px; margin-bottom:20px;">Smart Rentals for Everyone</h2>
+    <p style="font-size:18px; line-height:1.6;">
+      Affordable, flexible, and convenient rental solutions for students, professionals, and businesses. Rent technical and non-technical products with ease!
+    </p>
+    <button class="btn" onclick="document.getElementById('tech').scrollIntoView({behavior:'smooth'})" style="margin-top:20px;">Explore Products</button>
+  </div>
+</section>
+
+
+
+
+
+    <!-- FEATURES / BENEFITS -->
+    <section class="section">
+      <h2>Why Choose BezRent?</h2>
+      <div class="features">
+        <div class="feature-box">
+          <h3>Affordable</h3>
+          <p>Pay monthly and save on buying expensive products.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Flexible</h3>
+          <p>Rent for any duration, short-term or long-term.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Wide Range</h3>
+          <p>Technical & Non-Technical products for every need.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Easy to Use</h3>
+          <p>Simple registration and quick checkout.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL PRODUCTS -->
+    <section class="section" id="tech">
+      <h2>Technical Products</h2>
+      <div class="product-grid">
+        <div class="product">
+          <img src="laptop.png" alt="Laptop">
+          <h3>Laptop</h3>
+          <p>₹1200/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+        <div class="product">
+          <img src="projector.png" alt="Projector">
+          <h3>Projector</h3>
+          <p>₹800/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+        <div class="product">
+          <img src="camera.png" alt="DSLR Camera">
+          <h3>DSLR Camera</h3>
+          <p>₹950/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NON-TECHNICAL PRODUCTS -->
+    <section class="section" id="nontech">
+      <h2>Non-Technical Products</h2>
+      <div class="product-grid">
+        <div class="product">
+          <img src="chair.png" alt="Office Chair">
+          <h3>Office Chair</h3>
+          <p>₹300/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+        <div class="product">
+          <img src="table.png" alt="Work Desk">
+          <h3>Work Desk</h3>
+          <p>₹400/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+        <div class="product">
+          <img src="sofa.png" alt="Comfort Sofa">
+          <h3>Comfort Sofa</h3>
+          <p>₹600/month</p>
+          <button class="btn">Rent Now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / SOCIAL -->
+    <section class="section" id="contact">
+      <h2>Contact Us</h2>
+      <p>Email: support@bezrent.com | Phone: +91 98765 43210</p>
+      <div class="social-icons">
+        <a href="#" target="_blank">Instagram</a> |
+        <a href="#" target="_blank">Facebook</a> |
+        <a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2025 BezRent | Designed by Siddhi Patil</p>
+    </footer>
+
+  </div>
+
+  <script>
+    function toggleRegister() {
+      const regBox = document.getElementById("register-box");
+      regBox.style.display = regBox.style.display === "none" ? "block" : "none";
+    }
+
+    function login() {
+      const user = document.getElementById("username").value;
+      if(user.trim() === "") {
+        alert("Please enter your name");
+        return;
+      }
+      document.getElementById("auth-page").style.display = "none";
+      document.getElementById("main-interface").style.display = "block";
+      alert("Welcome, " + user + "!");
+    }
+
+    function register() {
+      const email = document.getElementById("email").value;
+      if(email.trim() === "") {
+        alert("Please enter your email to register");
+        return;
+      }
+      alert("Registered successfully! Please log in now.");
+      toggleRegister();
+    }
+  </script>
+
+</body>
+</html>
